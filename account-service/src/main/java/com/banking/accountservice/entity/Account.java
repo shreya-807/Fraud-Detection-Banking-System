@@ -1,6 +1,7 @@
 package com.banking.accountservice.entity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
@@ -14,12 +15,13 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class account {
+
+public class Account {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
     @Column(nullable = false, unique = true)
-    private String accountnumber;
+    private String accountNumber;
     @Column(nullable = false)
     private String accountHolderName;
     @Column(nullable = false)
@@ -36,10 +38,18 @@ public class account {
     @Column(nullable = false, precision = 15, scale = 2)
     private BigDecimal balance;
     @Column(nullable = false, precision = 15, scale = 2)
-private BigDecimal dailyTransactionlimit;
+private BigDecimal dailyTransactionLimit;
     @CreationTimestamp
 private LocalDateTime createdAt;
     @UpdateTimestamp
 private LocalDateTime updatedAt;
 
 }
+
+
+
+
+
+
+
+
